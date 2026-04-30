@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth">
+    <h1>Segundo factor</h1>
+    <p class="muted">Usuario en validacion: {{ username }}</p>
+    <form method="post">
+        <label>Codigo MFA</label>
+        <input type="text" name="code" maxlength="6" placeholder="000000" required>
+        <button class="button" type="submit">Validar MFA</button>
+    </form>
+</div>
+{% endblock %}

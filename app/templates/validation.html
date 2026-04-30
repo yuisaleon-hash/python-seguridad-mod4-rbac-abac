@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+    <div class="card">
+        <h1>Validacion del acceso</h1>
+        <p><strong>Usuario autenticado:</strong> {{ user.username }}</p>
+        <p><strong>Departamento:</strong> {{ user.department }}</p>
+        <p><strong>Clearance:</strong> {{ user.clearance }}</p>
+    </div>
+    <div class="card">
+        <h2>Roles vigentes</h2>
+        {% for role in roles %}
+            <span class="tag">{{ role }}</span>
+        {% else %}
+            <p>Sin roles asignados.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Permisos RBAC efectivos</h2>
+    {% for permission in permissions %}
+        <span class="tag">{{ permission }}</span>
+    {% else %}
+        <p>Sin permisos.</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>Reglas ABAC activas</h2>
+    <ul>
+        {% for rule in abac_rules %}
+            <li>{{ rule }}</li>
+        {% endfor %}
+    </ul>
+    <p class="muted">Esta pantalla permite comprobar con que usuario ingresaste y si sus privilegios coinciden con lo asignado.</p>
+</div>
+{% endblock %}

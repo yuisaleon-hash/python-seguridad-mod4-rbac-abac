@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+    <div class="card">
+        <h2>Crear rol</h2>
+        <form method="post">
+            <label>Nombre</label>
+            <input type="text" name="name" required>
+            <label>Descripcion</label>
+            <input type="text" name="description" required>
+            <label>Permisos</label>
+            <select name="permission_ids" multiple size="10">
+                {% for permission in permissions %}
+                    <option value="{{ permission.id }}">{{ permission.resource }}:{{ permission.action }}</option>
+                {% endfor %}
+            </select>
+            <button class="button" type="submit">Crear rol</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Referencia RBAC</h2>
+        <p class="muted">Puedes combinar permisos de usuarios, roles y asignaciones sin salir de la interfaz.</p>
+        <ul>
+            <li>`users:*` controla el CRUD de usuarios.</li>
+            <li>`roles:*` controla el CRUD de roles y la asignacion a usuarios.</li>
+            <li>`products:*` habilita acciones candidatas; ABAC decide si la accion final procede.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card">
+    <h2>CRUD de roles</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Rol</th>
+                <th>Descripcion / Permisos</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for role in roles %}
+                <tr>
+                    <td><strong>{{ role.name }}</strong></td>
+                    <td>
+                        <form method="post" action="{{ url_for('update_role', role_id=role.id) }}">
+                            <input type="text" name="description" value="{{ role.description }}" required>
+                            <select name="permission_ids" multiple size="10">
+                                {% for permission in permissions %}
+                                    <option value="{{ permission.id }}" {% if role.permissions and (permission.resource ~ ':' ~ permission.action) in role.permissions %}selected{% endif %}>
+                                        {{ permission.resource }}:{{ permission.action }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <button class="button secondary" type="submit">Actualizar</button>
+                        </form>
+                        <div class="muted">{{ role.permissions or "sin permisos" }}</div>
+                    </td>
+                    <td>
+                        <form method="post" action="{{ url_for('delete_role', role_id=role.id) }}">
+                            <button class="button danger" type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

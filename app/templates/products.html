@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+    <div class="card">
+        <h2>Crear producto</h2>
+        <form method="post">
+            <label>Nombre</label>
+            <input type="text" name="name" required>
+            <label>Departamento</label>
+            <input type="text" name="department" required>
+            <label>Sensibilidad</label>
+            <select name="sensitivity">
+                <option value="low">low</option>
+                <option value="medium">medium</option>
+                <option value="high">high</option>
+            </select>
+            <button class="button" type="submit">Crear producto</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Politica ABAC</h2>
+        <ul>
+            <li>Lectura por mismo departamento o clearance `high`.</li>
+            <li>Alta si el clearance soporta la sensibilidad y coincide el departamento.</li>
+            <li>Actualizacion si eres owner o tienes clearance `high`.</li>
+            <li>Eliminacion si eres `high`, o manager owner de tu area.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Productos autorizados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Departamento / Sensibilidad</th>
+                <th>Owner</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('update_product', product_id=product.id) }}">
+                            <input type="text" name="name" value="{{ product.name }}" required>
+                    </td>
+                    <td>
+                            <input type="text" name="department" value="{{ product.department }}" required>
+                            <select name="sensitivity">
+                                <option value="low" {% if product.sensitivity == "low" %}selected{% endif %}>low</option>
+                                <option value="medium" {% if product.sensitivity == "medium" %}selected{% endif %}>medium</option>
+                                <option value="high" {% if product.sensitivity == "high" %}selected{% endif %}>high</option>
+                            </select>
+                    </td>
+                    <td>{{ product.owner }}</td>
+                    <td>
+                            <button class="button secondary" type="submit">Actualizar</button>
+                        </form>
+                        <form method="post" action="{{ url_for('delete_product', product_id=product.id) }}">
+                            <button class="button danger" type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">No hay productos visibles para este usuario.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or "Seguridad Web" }}</title>
+    <style>
+        :root {
+            --bg: #f4efe7;
+            --card: #fffdf9;
+            --ink: #1f2933;
+            --accent: #0f766e;
+            --accent-soft: #d9f3f0;
+            --danger: #b42318;
+            --warning: #b54708;
+            --ok: #027a48;
+            --line: #d8cec1;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top right, #f8dbc4, transparent 22rem),
+                linear-gradient(135deg, #f4efe7, #efe7db);
+        }
+        .shell { max-width: 1180px; margin: 0 auto; padding: 24px; }
+        .nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .nav a, .button {
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+        .nav .links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 16px 40px rgba(31, 41, 51, 0.08);
+            margin-bottom: 20px;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 18px;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; vertical-align: top; }
+        th { text-align: left; }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbbfae;
+            border-radius: 10px;
+            background: #fff;
+            margin-top: 6px;
+            margin-bottom: 10px;
+        }
+        form.inline { display: inline; }
+        .flash { padding: 12px; border-radius: 12px; margin-bottom: 14px; }
+        .flash.info { background: #e0f2fe; }
+        .flash.success { background: #dcfce7; color: var(--ok); }
+        .flash.error { background: #fee4e2; color: var(--danger); }
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            margin: 3px 3px 0 0;
+            font-size: 0.9rem;
+        }
+        .muted { color: #52606d; }
+        .danger { background: var(--danger); }
+        .secondary { background: #475467; }
+        .auth { max-width: 440px; margin: 64px auto; }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        {% if current_user %}
+            <div class="nav">
+                <div>
+                    <strong>{{ current_user.username }}</strong>
+                    <div class="muted">{{ current_user.department }} | {{ current_user.clearance }}</div>
+                </div>
+                <div class="links">
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('users') }}">Usuarios</a>
+                    <a href="{{ url_for('roles') }}">Roles</a>
+                    <a href="{{ url_for('products') }}">Productos</a>
+                    <a href="{{ url_for('validation') }}">Validacion</a>
+                    <a class="secondary" href="{{ url_for('logout') }}">Salir</a>
+                </div>
+            </div>
+        {% endif %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth">
+    <h1>Login + MFA</h1>
+    <p class="muted">Ingresa con un usuario existente. Luego se pedira un codigo MFA de demostracion.</p>
+    <form method="post">
+        <label>Usuario</label>
+        <input type="text" name="username" placeholder="admin" required>
+        <label>Contrasena</label>
+        <input type="password" name="password" placeholder="Admin123!" required>
+        <button class="button" type="submit">Continuar</button>
+    </form>
+    <p class="muted">
+        Usuarios semilla:
+        admin / Admin123!,
+        compras / Compras123!,
+        auditor / Auditor123!
+    </p>
+</div>
+{% endblock %}

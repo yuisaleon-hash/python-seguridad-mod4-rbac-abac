@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <div class="card">
+        <h1>Panel de seguridad</h1>
+        <p>La aplicacion combina autenticacion, MFA, administracion RBAC y validacion ABAC sobre productos.</p>
+        <p class="muted">Roles activos:</p>
+        {% for role in current_roles %}
+            <span class="tag">{{ role }}</span>
+        {% endfor %}
+    </div>
+    <div class="card">
+        <h2>Permisos RBAC</h2>
+        {% for permission in permissions %}
+            <span class="tag">{{ permission }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Productos visibles segun ABAC</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Departamento</th>
+                <th>Sensibilidad</th>
+                <th>Creador</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in visible_products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.department }}</td>
+                    <td>{{ product.sensitivity }}</td>
+                    <td>{{ product.owner }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">No hay productos visibles para tu perfil.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
